@@ -310,3 +310,42 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-he
 .lc-val{font-family:var(--font-sans);font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;line-height:1}
 .lc-lbl{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
 @media(max-width:900px){.showcase-grid{grid-template-columns:1fr}}
+
+/* ── MOBILE PERFORMANCE FIXES ── */
+@media(max-width: 768px) {
+  /* Disable hero video on mobile */
+  .hero.mobile-no-video #hero-video { display: none; }
+  .hero.mobile-no-video { 
+    background: linear-gradient(180deg, #08080c 0%, #1a1a2e 100%);
+    min-height: 80vh;
+  }
+  
+  /* Reduce animations on mobile */
+  .hero-orb { display: none; }
+  .noise { opacity: 0.015; }
+  .grid-bg { opacity: 0.3; }
+  
+  /* Optimize typography */
+  .hero-title { font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.1; }
+  .hero-sub { font-size: 0.9rem; max-width: 90%; }
+  .hero-btns { flex-direction: column; gap: 12px; width: 100%; }
+  .hero-btns .btn { width: 100%; text-align: center; }
+  
+  /* Reduce section padding */
+  section { padding: 60px 20px !important; }
+  .design-showcase { padding: 80px 20px; }
+  
+  /* Optimize cards */
+  .pillar-card, .work-card, .showcase-card { padding: 20px; }
+  
+  /* Faster animations */
+  * { animation-duration: 0.3s !important; transition-duration: 0.2s !important; }
+  
+  /* Reduce blur effects */
+  .glass, .nav-inner { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+}
+
+/* ── LAZY LOADING OPTIMIZATIONS ── */
+img, video { loading: lazy; }
+.reveal { opacity: 0; transform: translateY(20px); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
