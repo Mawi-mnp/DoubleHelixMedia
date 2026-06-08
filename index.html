@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Helix Media — Digital Craft at Molecular Precision</title>
+<meta name="description" content="Double Helix Media — Award-winning UK web design agency. Bespoke websites, brand identities & digital experiences that bond brands to audiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-helix"><span></span><span></span></div>
+  <div class="ld-text">Initialising</div>
+</div>
+
+<div class="noise"></div>
+<div class="grid-bg"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="9" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4 2">
+          <animateTransform attributeName="transform" type="rotate" values="0 14 14;360 14 14" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="26" cy="26" r="9" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 2">
+          <animateTransform attributeName="transform" type="rotate" values="360 26 26;0 26 26" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <path d="M14 14 Q20 20 26 26" stroke="#f0f0f5" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">DHM</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact" class="nav-cta">Start a Project</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button></li>
+    </ul>
+    <button class="mob-toggle" id="mobToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/helix-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>Web Design Agency · Est. 2024</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line">Digital Craft</span><br>
+      <span class="line gradient">at Molecular</span><br>
+      <span class="line accent-fill">Precision
+        <svg class="icon-inline" viewBox="0 0 24 24" width="38" height="38" style="vertical-align:middle;margin-left:14px;display:inline-block;filter:drop-shadow(0 0 10px rgba(124,58,237,.4))">
+          <path d="M12 2L2 12l10 10 10-10L12 2z" fill="none" stroke="url(#dg)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 8l-4 4 4 4 4-4-4-4z" fill="url(#dg)" opacity=".9"/>
+          <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+        </svg>
+      </span>
+    </h1>
+    <p class="hero-sub">We engineer web experiences that bond brands to audiences — structurally sound, visually striking, impossible to ignore.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary"><span class="btn-shine"></span>Start a Project</a>
+      <a href="#work" class="btn btn-secondary">View Our Work</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="smouse"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust" id="trust">
+  <div class="trust-inner">
+    <div class="trust-label reveal">Trusted by businesses across the UK</div>
+    <div class="trust-logos reveal reveal-d1">
+      <span>EXPO</span><span>MERIDIAN</span><span>APEX.CO</span><span>NORTHWAVE</span><span>SOLSTICE</span>
+    </div>
+    <div class="trust-stats">
+      <div class="trust-stat reveal reveal-d1">
+        <div class="num" data-target="247">0</div>
+        <div class="lbl">Projects Delivered</div>
+      </div>
+      <div class="trust-stat reveal reveal-d2">
+        <div class="num" data-target="96">0</div>
+        <div class="lbl">% Client Satisfaction</div>
+      </div>
+      <div class="trust-stat reveal reveal-d3">
+        <div class="num" data-target="18">0</div>
+        <div class="lbl">Industries Served</div>
+      </div>
+      <div class="trust-stat reveal reveal-d4">
+        <div class="num" data-target="12">0</div>
+        <div class="lbl">Years Average Experience</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-grid">
+    <div class="pillar-card reveal">
+      <div class="pillar-icon">⬡</div>
+      <h3>Structure First</h3>
+      <p>Before a single pixel is placed, the information architecture is locked. Navigation, hierarchy, user flow — these are the backbone.</p>
+      <span class="pillar-tag">Information Architecture</span>
+    </div>
+    <div class="pillar-card reveal reveal-d2">
+      <div class="pillar-icon" style="background:linear-gradient(135deg,var(--cyan),var(--violet-mid))">◈</div>
+      <h3>Motion with Meaning</h3>
+      <p>Animation isn't garnish — it's guidance. Every transition teaches the user where they are, where they're going, and what matters.</p>
+      <span class="pillar-tag">Interaction Design</span>
+    </div>
+    <div class="pillar-card reveal reveal-d4">
+      <div class="pillar-icon" style="background:linear-gradient(135deg,var(--coral-soft),var(--violet))">◉</div>
+      <h3>Detail at Scale</h3>
+      <p>The micro-interaction a user notices in second 3 is what converts them in minute 3. We obsess over hover states, load sequences, edge cases.</p>
+      <span class="pillar-tag">Pixel Perfection</span>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR SYSTEM -->
+<section class="color-system" id="system">
+  <div class="color-inner">
+    <div class="section-label reveal">Colour Language</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:16px">A system built for <span style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">depth</span>.</h2>
+    <p class="section-desc reveal" style="color:var(--text-muted);max-width:560px;line-height:1.7">Every colour carries weight. Every gradient creates movement. The palette is engineered to guide the eye and create hierarchy without noise.</p>
+    <div class="color-swatches">
+      <div class="swatch sw1 reveal reveal-d1" data-name="Violet"><div class="swatch-glow"></div></div>
+      <div class="swatch sw2 reveal reveal-d2" data-name="Lavender"><div class="swatch-glow"></div></div>
+      <div class="swatch sw3 reveal reveal-d3" data-name="Cyan"><div class="swatch-glow"></div></div>
+      <div class="swatch sw4 reveal reveal-d4" data-name="Aqua"><div class="swatch-glow"></div></div>
+      <div class="swatch sw5 reveal reveal-d2" data-name="Coral"><div class="swatch-glow"></div></div>
+      <div class="swatch sw6 reveal reveal-d3" data-name="Rose"><div class="swatch-glow"></div></div>
+      <div class="swatch sw7 reveal reveal-d4" data-name="White" style="color:#08080c"><div class="swatch-glow"></div></div>
+      <div class="swatch sw8 reveal reveal-d1" data-name="Muted"><div class="swatch-glow"></div></div>
+      <div class="swatch sw9 reveal reveal-d2" data-name="Dim"><div class="swatch-glow"></div></div>
+      <div class="swatch sw10 reveal reveal-d3" data-name="Void"><div class="swatch-glow"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND APPLICATIONS -->
+<section class="brand-section" id="brand">
+  <div class="brand-grid">
+    <div class="brand-card reveal">
+      <div class="brand-card-visual" style="background-image:url('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260');background-size:cover;background-position:center">
+        <div class="brand-hex" style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,8,12,.85) 100%);display:flex;align-items:flex-end;padding:24px">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px;position:relative;z-index:2">
+            <ellipse cx="32" cy="32" rx="28" ry="12" stroke="#7c3aed" stroke-width="2"><animateTransform attributeName="transform" type="rotate" values="0 32 32;360 32 32" dur="10s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="32" cy="32" rx="28" ry="12" stroke="#06b6d4" stroke-width="2" transform="rotate(60 32 32)"><animateTransform attributeName="transform" type="rotate" values="60 32 32;420 32 32" dur="10s" repeatCount="indefinite" additive="sum"/></ellipse>
+            <ellipse cx="32" cy="32" rx="28" ry="12" stroke="#f43f5e" stroke-width="2" transform="rotate(120 32 32)"><animateTransform attributeName="transform" type="rotate" values="120 32 32;480 32 32" dur="10s" repeatCount="indefinite" additive="sum"/></ellipse>
+          </svg>
+        </div>
+      </div>
+      <div class="brand-card-body">
+        <span class="brand-tag">Web Interface</span>
+        <h4>Dark-Mode First</h4>
+        <p>Cyan accent on void. Every element glows with intent. The interface lives at the intersection of beauty and function.</p>
+      </div>
+    </div>
+    <div class="brand-card reveal reveal-d2">
+      <div class="brand-card-visual" style="background-image:url('https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=1260');background-size:cover;background-position:center">
+        <div class="brand-hex" style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,8,12,.5),rgba(124,58,237,.25));display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px;position:relative;z-index:2">
+            <rect x="12" y="12" width="40" height="40" rx="6" stroke="#fff" stroke-width="2" transform="rotate(45 32 32)"><animateTransform attributeName="transform" type="rotate" values="45 32 32;405 32 32" dur="15s" repeatCount="indefinite" additive="sum"/></rect>
+            <circle cx="32" cy="32" r="12" stroke="#06b6d4" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="brand-card-body">
+        <span class="brand-tag">Business Card</span>
+        <h4>Minimal Front · Data-Rich Back</h4>
+        <p>The card is a conversation starter. Clean geometry on the face, comprehensive detail on the reverse.</p>
+      </div>
+    </div>
+    <div class="brand-card reveal reveal-d4">
+      <div class="brand-card-visual" style="background-image:url('https://images.pexels.com/photos/3861944/pexels-photo-3861944.jpeg?auto=compress&cs=tinysrgb&w=1260');background-size:cover;background-position:center">
+        <div class="brand-hex" style="position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(124,58,237,.4),transparent 60%),radial-gradient(circle at 70% 70%,rgba(6,182,212,.3),transparent 60%);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px;position:relative;z-index:2">
+            <circle cx="32" cy="32" r="28" stroke="#7c3aed" stroke-width="2" stroke-dasharray="8 4"/>
+            <circle cx="32" cy="32" r="18" stroke="#06b6d4" stroke-width="2"/>
+            <circle cx="32" cy="32" r="8" fill="#f43f5e"/>
+          </svg>
+        </div>
+      </div>
+      <div class="brand-card-body">
+        <span class="brand-tag">Social Avatar</span>
+        <h4>Instantly Recognisable at 128px</h4>
+        <p>The helix reads even as a tiny icon. Consistent branding across every platform and touchpoint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="work-grid">
+    <div class="work-card reveal">
+      <div class="work-bg wb1"></div>
+      <div class="work-overlay">
+        <div class="work-cat">Immersive Studio Site</div>
+        <div class="work-name">Nexus Creative</div>
+        <div class="work-tags"><span>Three.js</span><span>GSAP</span><span>WebGL</span></div>
+        <div class="work-metrics"><div class="wm-val">↑ 340%</div><div class="wm-lbl">Engagement</div></div>
+      </div>
+    </div>
+    <div class="work-card reveal reveal-d2">
+      <div class="work-bg wb2"></div>
+      <div class="work-overlay">
+        <div class="work-cat">Interactive Portfolio</div>
+        <div class="work-name">Synapse</div>
+        <div class="work-tags"><span>Particles</span><span>Animations</span></div>
+        <div class="work-metrics"><div class="wm-val">↓ 42%</div><div class="wm-lbl">Bounce Rate</div></div>
+      </div>
+    </div>
+    <div class="work-card reveal reveal-d3">
+      <div class="work-bg wb3"></div>
+      <div class="work-overlay">
+        <div class="work-cat">Brand Presentation</div>
+        <div class="work-name">Double Helix Identity</div>
+        <div class="work-tags"><span>CSS 3D</span><span>Typography</span></div>
+        <div class="work-metrics"><div class="wm-val">Awwwards</div><div class="wm-lbl">Honourable Mention</div></div>
+      </div>
+    </div>
+    <div class="work-card reveal reveal-d4">
+      <div class="work-bg wb4"></div>
+      <div class="work-overlay">
+        <div class="work-cat">Gradient Experience</div>
+        <div class="work-name">Aurora</div>
+        <div class="work-tags"><span>Parallax</span><span>Scroll FX</span></div>
+        <div class="work-metrics"><div class="wm-val">60fps</div><div class="wm-lbl">Performance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES BENTO -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label reveal">What We Do</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:0">What We <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Build</span></h2>
+    <div class="bento">
+      <div class="bc span-7 b1 reveal">
+        <div class="bc-glow"></div>
+        <div class="bc-icon">&#10022;</div>
+        <div>
+          <h3>Brand Strategy</h3>
+          <p>We craft distinctive brand identities that resonate deeply with your audience and stand apart in crowded markets.</p>
+        </div>
+      </div>
+      <div class="bc span-5 b2 row-2 reveal reveal-d2">
+        <div class="bc-glow"></div>
+        <div>
+          <div class="bc-icon">&#9673;</div>
+          <h3>Web Experience</h3>
+          <p>Immersive, award-winning websites that push the limits of modern web technology and visual storytelling.</p>
+        </div>
+      </div>
+      <div class="bc span-5 b3 span-5 reveal reveal-d3">
+        <div class="bc-glow"></div>
+        <div class="bc-icon">&#9650;</div>
+        <div>
+          <h3>Digital Products</h3>
+          <p>User-centered digital products designed with precision, from initial concept through to polished launch.</p>
+        </div>
+      </div>
+      <div class="bc span-4 b4 reveal reveal-d2">
+        <div class="bc-glow"></div>
+        <div class="bc-icon">&#9883;</div>
+        <div>
+          <h3>SEO & Performance</h3>
+          <p>Core Web Vitals optimisation, semantic markup, and technical SEO baked in from day one.</p>
+        </div>
+      </div>
+      <div class="bc span-8 b5 reveal reveal-d3">
+        <div class="bc-glow"></div>
+        <div class="bc-icon">&#9733;</div>
+        <div>
+          <h3>Motion & Interaction Design</h3>
+          <p>GSAP, Three.js, Framer Motion — we pick the right tool for the job and make every transition feel intentional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM SHOWCASE -->
+<section class="system-section" id="system">
+  <div class="system-inner">
+    <div class="section-label reveal">How We Work</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:0">A system that <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">holds</span>.</h2>
+    <div class="system-row">
+      <div class="sys-visual reveal">
+        <div class="sys-graphic">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+        </div>
+      </div>
+      <div class="sys-content reveal reveal-d2">
+        <h3>Discover</h3>
+        <p>We learn about your business, goals, target audience, and competitors. Everything starts with understanding what makes you unique.</p>
+        <ul class="sys-list">
+          <li>Brand discovery workshop</li>
+          <li>Competitive landscape review</li>
+          <li>User persona development</li>
+          <li>Technical requirements brief</li>
+        </ul>
+      </div>
+    </div>
+    <div class="system-row reverse">
+      <div class="sys-visual reveal">
+        <div class="sys-graphic">
+          <div class="ring r1" style="border-color:var(--cyan);animation-delay:.5s"></div>
+          <div class="ring r2" style="border-color:var(--violet);animation-delay:1s"></div>
+          <div class="ring r3" style="border-color:var(--coral);animation-delay:1.5s"></div>
+        </div>
+      </div>
+      <div class="sys-content reveal reveal-d2">
+        <h3>Design &amp; Build</h3>
+        <p>We design a free homepage preview first. You see exactly what you're getting before any payment. Then we build every page with clean, fast code.</p>
+        <ul class="sys-list">
+          <li>Free design draft — no commitment</li>
+          <li>Three.js / GSAP / pure HTML+CSS</li>
+          <li>Mobile-first responsive build</li>
+          <li>Performance budget: sub-2s load</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-inner">
+    <div class="section-label reveal">How We Work</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:0">Our <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Process</span></h2>
+    <div class="process-track">
+      <div class="pstep reveal">
+        <div class="pstep-visual">🔍</div>
+        <div class="pnum">01</div>
+        <h3>Discover</h3>
+        <p>Learn about your business, goals, and audience.</p>
+      </div>
+      <div class="pstep reveal reveal-d2">
+        <div class="pstep-visual">✏️</div>
+        <div class="pnum">02</div>
+        <h3>Design</h3>
+        <p>Free homepage preview — see before you pay.</p>
+      </div>
+      <div class="pstep reveal reveal-d3">
+        <div class="pstep-visual">⚡</div>
+        <div class="pnum">03</div>
+        <h3>Develop</h3>
+        <p>Clean, fast code. Three.js, GSAP, or HTML+CSS.</p>
+      </div>
+      <div class="pstep reveal reveal-d4">
+        <div class="pstep-visual">🚀</div>
+        <div class="pnum">04</div>
+        <h3>Deliver</h3>
+        <p>Test across devices, launch on your domain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-inner">
+    <div class="section-label reveal">Client Feedback</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:0">Client <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Reviews</span></h2>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"We came to DHM with a Squarespace site that wasn't converting. They rebuilt our brand and delivered a custom site within three weeks. Enquiries are up 180%."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:url('https://images.pexels.com/photos/3020914/pexels-photo-3020914.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1') center/cover;width:44px;height:44px;border-radius:50%"></div>
+          <div><div class="test-author-name">Claire Hartley</div><div class="test-author-role">Managing Director, ExEdge Solutions</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-d2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"The Three.js hero and scroll animations genuinely impressed our board. It's rare to find a UK agency that combines technical depth with clean design sense."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:url('https://images.pexels.com/photos/3764021/pexels-photo-3764021.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1') center/cover;width:44px;height:44px;border-radius:50%"></div>
+          <div><div class="test-author-name">James Okonkwo</div><div class="test-author-role">CTO, Meridian FinTech</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-d3">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"They took our product photography and turned it into a brand system that now runs across every touchpoint. Consistent from favicon to full-screen hero."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:url('https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1') center/cover;width:44px;height:44px;border-radius:50%"></div>
+          <div><div class="test-author-name">Amina Karim</div><div class="test-author-role">Brand Director, Aether Skincare</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SHOWCASE -->
+<section class="design-showcase" id="showcase">
+  <div class="showcase-inner">
+    <div class="section-label reveal">What We Can Do</div>
+    <h2 class="section-title reveal" style="font-family:var(--font-serif);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:0">Interactive <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Design</span> Skills</h2>
+    <p class="reveal reveal-d1" style="color:var(--text-muted);max-width:560px;margin:0 auto 70px;text-align:center">Four live, built-in examples showing what modern JS, CSS animations, and WebGL look like in practice. All of these run directly in your browser.</p>
+    <div class="showcase-grid">
+      <div class="showcase-card glass-card reveal">
+        <div class="sc-header">
+          <div class="sc-icon">🧲</div>
+          <div><h3>Magnetic Cursor</h3><span>GSAP physics</span></div>
+        </div>
+        <div class="sc-stage" id="sc-magnetic">
+          <button class="mag-btn">Hover me</button>
+          <button class="mag-btn" style="--mx:60%;--my:40%">Follows cursor</button>
+        </div>
+        <p class="sc-desc">Buttons magnetically follow your cursor for a polished, tactile feel — common in award-winning portfolios.</p>
+      </div>
+      <div class="showcase-card glass-card reveal reveal-d2">
+        <div class="sc-header">
+          <div class="sc-icon">🌊</div>
+          <div><h3>Parallax Image Grid</h3><span>Scroll-driven JS</span></div>
+        </div>
+        <div class="sc-stage" id="sc-parallax">
+          <div class="par-row"><div class="par-img" style="background-image:url('https://images.pexels.com/photos/3184297/pexels-photo-3184297.jpeg?auto=compress&cs=tinysrgb&w=500')"></div><div class="par-img" style="background-image:url('https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=500')"></div><div class="par-img" style="background-image:url('https://images.pexels.com/photos/1181676/pexels-photo-1181676.jpeg?auto=compress&cs=tinysrgb&w=500')"></div></div>
+          <div class="par-row"><div class="par-img" style="background-image:url('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=500')"></div><div class="par-img" style="background-image:url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=500')"></div><div class="par-img" style="background-image:url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=500')"></div></div>
+        </div>
+        <p class="sc-desc">Images drift at different speeds for depth — same technique used on Apple, Linear, and many agency sites.</p>
+      </div>
+      <div class="showcase-card glass-card reveal reveal-d3">
+        <div class="sc-header">
+          <div class="sc-icon">💠</div>
+          <div><h3>Animated Counters</h3><span>requestAnimationFrame</span></div>
+        </div>
+        <div class="sc-stage">
+          <div class="live-counters">
+            <div class="lc"><div class="lc-val" data-to="240">0</div><div class="lc-lbl">Projects</div></div>
+            <div class="lc"><div class="lc-val" data-to="98">0</div><div class="lc-lbl">Satisfaction %</div></div>
+            <div class="lc"><div class="lc-val" data-to="12">0</div><div class="lc-lbl">Years avg.</div></div>
+          </div>
+          <button class="mag-btn" id="rerun-counters" style="margin-top:24px">Replay ↻</button>
+        </div>
+        <p class="sc-desc">Numbers animate with easing when scrolled into view — proven to increase perceived authority.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="reveal">Ready to Bond?</h2>
+    <p class="reveal reveal-d1">Let's engineer something structurally sound, visually striking, and impossible to ignore. Book your free consultation today.</p>
+    <div class="cta-btns reveal reveal-d2">
+      <a href="#contact" class="btn btn-primary"><span class="btn-shine"></span>Start a Project</a>
+      <a href="mailto:admin@doublehelixmedia.uk" class="btn btn-secondary">Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-label reveal">Get in Touch</div>
+      <h2 class="reveal">Start Your <span class="gradient" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Project</span></h2>
+      <p class="reveal reveal-d1">Free consultation. Free homepage preview. No commitment. Let's talk about what's possible.</p>
+      <div class="contact-links reveal reveal-d2">
+        <a href="mailto:admin@doublehelixmedia.uk" class="contact-link">
+          <div><div class="ci-label">Email</div><div class="ci-val">admin@doublehelixmedia.uk</div></div>
+        </a>
+        <a href="#" class="contact-link">
+          <div><div class="ci-label">Location</div><div class="ci-val">United Kingdom</div></div>
+        </a>
+        <a href="#" class="contact-link">
+          <div><div class="ci-label">Response Time</div><div class="ci-val">Within 24 hours</div></div>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form reveal reveal-d3" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label for="type">Project Type</label>
+        <input type="text" id="type" placeholder="e.g. New website, redesign">
+      </div>
+      <div class="form-group">
+        <label for="message">Project Details</label>
+        <textarea id="message" placeholder="Tell us about your project..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit"><span class="btn-shine"></span>Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo" style="background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent">Double Helix Media</div>
+        <p>We engineer web experiences that bond brands to audiences — structurally sound, visually striking, impossible to ignore.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">◉</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Web Design</a></li>
+          <li><a href="#services">Brand Identity</a></li>
+          <li><a href="#services">3D / WebGL</a></li>
+          <li><a href="#services">Motion Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#system">Brand System</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:admin@doublehelixmedia.uk">admin@doublehelixmedia.uk</a></li>
+          <li><a href="#">Based in the UK</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Double Helix Media. All rights reserved.</p>
+      <p>Crafted with molecular precision.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 600);
+});
+
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = window.innerWidth/2, my = window.innerHeight/2, cx = mx, cy = my;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .work-card, .swatch, .pillar-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hovering'); ring.classList.add('hovering'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hovering'); ring.classList.remove('hovering'); });
+});
+
+// ── PILLAR CARD MOUSE GLOW ──
+document.querySelectorAll('.pillar-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+// ── FLOAT KEYFRAME (for emoji) ──
+const floatStyle = document.createElement('style');
+floatStyle.textContent = '@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}';
+document.head.appendChild(floatStyle);
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE MENU ──
+const mobToggle = document.getElementById('mobToggle');
+mobToggle.addEventListener('click', () => {
+  mobToggle.classList.toggle('open');
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobToggle.classList.remove('open');
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// ── REVEAL ON SCROLL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── COUNTER ANIMATION ──
+const counters = document.querySelectorAll('.num[data-target]');
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; const target = +el.dataset.target;
+    const dur = 2000; const start = performance.now();
+    const suffix = el.textContent.trim().replace(/[0-9]/g, '');
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.6 });
+counters.forEach(c => counterObs.observe(c));
+
+// ── HERO VIDEO ──
+(function() {
+  const video = document.getElementById('hero-video');
+  if (!video) return;
+  // Slow playback for cinematic feel
+  video.playbackRate = 0.75;
+  // Ensure playback on mobile
+  video.play().catch(() => { video.muted = true; video.play(); });
+  // Pause when tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) video.pause(); else video.play();
+  });
+  // Show currentTime on click
+  video.addEventListener('click', () => {
+    const t = video.currentTime;
+    const m = Math.floor(t/60);
+    const s = (t%60).toFixed(1);
+    showToast('⏱ ' + m + ':' + (s<10?'0':'') + s);
+  });
+  // ── SCROLL-BASED VIDEO FADE ──
+  const hero = document.getElementById('hero');
+  let fadeRaf = null;
+  const onScroll = () => {
+    if (fadeRaf) return;
+    fadeRaf = requestAnimationFrame(() => {
+      const scrollY = window.scrollY;
+      const hh = hero.offsetHeight;
+      // Begin fade at 20% of hero height, fully gone by 80%
+      const startFade = hh * 0.18;
+      const endFade   = hh * 0.78;
+      const progress  = Math.min(Math.max((scrollY - startFade) / (endFade - startFade), 0), 1);
+      const opacity   = 1 - progress;
+      video.style.opacity = opacity;
+      // Add class to hero for CSS targeting
+      if (progress >= 1)  hero.classList.add('video-hidden');
+      else                hero.classList.remove('video-hidden');
+      if (progress > 0)   hero.classList.add('video-fading');
+      else                hero.classList.remove('video-fading');
+      fadeRaf = null;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // Initial state
+  hero.classList.remove('video-fading','video-hidden');
+})();
+
+// ── TOAST HELPER ──
+function showToast(msg){
+  let t = document.getElementById('dhm-toast');
+  if (!t){
+    t = document.createElement('div');
+    t.id = 'dhm-toast';
+    t.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(20,20,30,.92);color:#f0f0f5;padding:10px 22px;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.04em;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);transition:opacity .4s;pointer-events:none;font-family:var(--font-body,Space Grotesk,sans-serif)';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => { t.style.opacity = '0'; }, 1800);
+}
+
+// ── THEME TOGGLE ──
+(function() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  const saved = localStorage.getItem('dhm-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    if (next === 'dark') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', next);
+    localStorage.setItem('dhm-theme', next);
+    btn.textContent = next === 'light' ? '☀' : '◐';
+  });
+  // Initial icon
+  btn.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '◐';
+})();
+
+// ── GSAP HERO ENTRANCE ──
+gsap.timeline({ delay: 0.5 })
+  .from('.hero-badge', { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out' })
+  .from('.hero-title .line', { 
+    yPercent: 120, 
+    opacity: 0, 
+    duration: 1.2, 
+    stagger: 0.18, 
+    ease: 'expo.out',
+    rotationX: -15
+  }, '-=0.5')
+  .from('.icon-inline', { 
+    scale: 0, 
+    rotation: -90, 
+    opacity: 0,
+    duration: 1, 
+    ease: 'back.out(1.7)' 
+  }, '-=0.9')
+  .from('.hero-sub', { 
+    opacity: 0, 
+    y: 30, 
+    duration: 1, 
+    ease: 'power3.out' 
+  }, '-=0.7')
+  .from('.hero-btns', { 
+    opacity: 0, 
+    y: 25, 
+    duration: 0.9, 
+    ease: 'power3.out' 
+  }, '-=0.6')
+  .from('.scroll-ind', { 
+    opacity: 0, 
+    duration: 0.8 
+  }, '-=0.4');
+
+// Pulse the precision diamond
+if (document.getElementById('hero-video')) {
+  gsap.to('.icon-inline', {
+    filter: 'drop-shadow(0 0 18px rgba(124,58,237,.85))',
+    duration: 1.4,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+    delay: 2.2,
+  });
+}
+
+// ── PARALLAX ORBS (rAF-smoothed via GSAP quickTo) ──
+const orbTickers = ['orb1','orb2','orb3'].map(id => gsap.quickTo(`.${id}`,'y',{duration:.6,ease:'power3.out'}));
+let orbRaf;
+window.addEventListener('scroll', () => {
+  if (orbRaf) return;
+  const s = window.scrollY;
+  orbRaf = requestAnimationFrame(() => {
+    orbTickers[0](s * 0.3);
+    orbTickers[1](s * 0.2);
+    orbTickers[2](s * 0.15);
+    orbRaf = null;
+  });
+},{passive:true});
+
+// ── WORK CARD TILT ──
+document.querySelectorAll('.work-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(card, { rotationY: x * 8, rotationX: -y * 8, duration: 0.4, ease: 'power2.out', transformPerspective: 800 });
+  });
+  card.addEventListener('mouseleave', () => {
+    gsap.to(card, { rotationY: 0, rotationX: 0, duration: 0.6, ease: 'elastic.out(1,0.5)' });
+  });
+});
+
+// ── CONTACT FORM ──
+function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const type = document.getElementById('type').value.trim();
+  if (!name || !email || !message) { alert('Please fill in your name, email, and a short project description.'); return; }
+  const subject = encodeURIComponent('Free Quote Request - ' + type);
+  const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nProject Type: ' + type + '\n\nProject Details:\n' + message);
+  window.location.href = 'mailto:admin@doublehelixmedia.uk?subject=' + subject + '&body=' + body;
+}
+
+// ── INTERACTIVE SHOWCASE DEMOS ──
+(function() {
+  // Magnetic buttons
+  const magStage = document.getElementById('sc-magnetic');
+  if (magStage) {
+    magStage.addEventListener('mousemove', e => {
+      const r = magStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      magStage.querySelectorAll('.mag-btn').forEach(btn => {
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) * 0.25;
+        const dy = (e.clientY - cy) * 0.25;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.5, ease: 'power3.out' });
+      });
+    });
+    magStage.addEventListener('mouseleave', () => {
+      magStage.querySelectorAll('.mag-btn').forEach(btn => gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' }));
+    });
+  }
+
+  // Parallax images
+  const parStage = document.getElementById('sc-parallax');
+  if (parStage) {
+    parStage.addEventListener('mousemove', e => {
+      const r = parStage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      parStage.querySelectorAll('.par-img').forEach((img, i) => {
+        const speed = (i + 1) * 4;
+        gsap.to(img, { x: x * speed, y: y * speed, duration: 0.3, ease: 'power2.out' });
+      });
+    });
+    parStage.addEventListener('mouseleave', () => {
+      parStage.querySelectorAll('.par-img').forEach(img => gsap.to(img, { x: 0, y: 0, duration: 0.5, ease: 'power2.out' }));
+    });
+  }
+
+  // Replayable counters
+  function runCounters() {
+    document.querySelectorAll('.lc-val[data-to]').forEach(el => {
+      const target = parseInt(el.dataset.to, 10);
+      const start = performance.now();
+      const dur = 1800;
+      el.textContent = '0';
+      (function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(ease * target);
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) runCounters(); });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.live-counters').forEach(el => counterObserver.observe(el));
+  const rerunBtn = document.getElementById('rerun-counters');
+  if (rerunBtn) rerunBtn.addEventListener('click', runCounters);
+})();
+</script>
+</body>
+</html>
