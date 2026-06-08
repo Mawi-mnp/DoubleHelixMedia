@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Helix Media — Digital Craft at Molecular Precision</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #030308;
+    --surface: #0a0a14;
+    --surface-light: #121220;
+    --primary: #6ee7ff;
+    --secondary: #a78bfa;
+    --accent: #f472b6;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: rgba(110, 231, 255, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO: Full-viewport 3D canvas ─── */
+  #hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #hero canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+  .hero-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6vh 8vw;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, var(--bg) 100%);
+  }
+  .hero-overlay h1 {
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 60px rgba(110,231,255,0.1);
+    max-width: 900px;
+  }
+  .hero-overlay p {
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: var(--muted);
+    margin-top: 1.2rem;
+    max-width: 600px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .scroll-hint svg {
+    width: 24px; height: 24px;
+    stroke: var(--primary);
+    fill: none;
+    stroke-width: 2;
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(10px); }
+    60% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem 3vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(3,3,8,0.4);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.1em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--primary);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    width: 100%;
+    padding: 12vh 8vw;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--primary);
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── PHILOSOPHY ─── */
+  #philosophy {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .principle-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+  }
+  .principle-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(110,231,255,0.4);
+    box-shadow: 0 20px 60px rgba(110,231,255,0.08);
+  }
+  .principle-card .number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+  }
+  .principle-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+  }
+  .principle-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ─── COLOR SYSTEM ─── */
+  .color-strip {
+    display: flex;
+    height: 160px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .color-swatch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.2rem;
+    position: relative;
+    transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .color-swatch:hover { flex: 2; }
+  .color-swatch span.name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0.3rem;
+  }
+  .color-swatch span.hex {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+  }
+  .swatch-1 { background: var(--bg); border-right: 1px solid var(--border); }
+  .swatch-2 { background: var(--surface); border-right: 1px solid var(--border); }
+  .swatch-3 { background: var(--primary); }
+  .swatch-4 { background: var(--secondary); }
+  .swatch-5 { background: var(--accent); }
+
+  /* ─── TYPOGRAPHY SHOWCASE ─── */
+  .type-showcase {
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .type-row {
+    display: flex;
+    align-items: center;
+    padding: 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .type-row:hover { background: var(--surface-light); }
+  .type-row:last-child { border-bottom: none; }
+  .type-specimen {
+    flex: 1;
+  }
+  .type-meta {
+    width: 200px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .font-display { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  .font-heading { font-size: 1.8rem; font-weight: 600; }
+  .font-body { font-size: 1rem; font-weight: 400; line-height: 1.7; color: var(--muted); }
+  .font-mono { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+
+  /* ─── LOGO VARIATIONS ─── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .logo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(110,231,255,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .logo-card:hover::before { opacity: 1; }
+  .logo-card:hover {
+    border-color: rgba(110,231,255,0.3);
+    transform: scale(1.02);
+  }
+  .logo-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-top: 1.5rem;
+  }
+
+  /* Animated SVG logo mark */
+  .helix-mark {
+    width: 80px; height: 80px;
+  }
+  .helix-mark path {
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw 3s ease-out forwards;
+  }
+  .helix-mark circle {
+    fill: var(--primary);
+    opacity: 0;
+    animation: pop 0.4s ease-out 2.5s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; } }
+
+  /* ─── APPLICATIONS / MOCKUPS ─── */
+  #applications {
+    background: var(--bg);
+  }
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .mockup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .mockup-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  .mockup-visual {
+    height: 200px;
+    background: var(--surface-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mockup-visual .glow-bg {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+  }
+  .mockup-content {
+    padding: 1.5rem 2rem;
+  }
+  .mockup-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .mockup-content p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ─── FOOTER CTA ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10vh 8vw;
+    text-align: center;
+  }
+  footer h2 {
+    margin: 0 auto 2rem;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(110,231,255,0.3);
+  }
+  .footer-meta {
+    margin-top: 4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .principle-grid { grid-template-columns: 1fr; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .mockup-grid { grid-template-columns: 1fr; }
+    .color-strip { flex-direction: column; height: auto; }
+    .color-swatch { min-height: 100px; }
+    nav .nav-links { display: none; }
+  }
+
+  /* ─── ENTRANCE ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">&lt;DHM/&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#applications">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <canvas id="helixCanvas"></canvas>
+  <div class="hero-overlay">
+    <h1>Double Helix Media</h1>
+    <p>Digital craft at molecular precision. We engineer web experiences that bond brands to audiences — structurally sound, visually striking, impossible to ignore.</p>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="section-label">01 — Philosophy</div>
+  <h2>Three strands. One helix. Every decision is structural.</h2>
+  <div class="principle-grid">
+    <div class="principle-card reveal">
+      <div class="number">001</div>
+      <h3>Structure First</h3>
+      <p>Before a single pixel is placed, the information architecture is locked. Navigation, hierarchy, user flow — these are the backbone. Design without structure is decoration.</p>
+    </div>
+    <div class="principle-card reveal">
+      <div class="number">002</div>
+      <h3>Motion with Meaning</h3>
+      <p>Animation isn't garnish. It's guidance. Every transition teaches the user where they are, where they're going, and what matters. Motion reveals intent.</p>
+    </div>
+    <div class="principle-card reveal">
+      <div class="number">003</div>
+      <h3>Detail at Scale</h3>
+      <p>The micro-interaction a user notices in second 3 is what converts them in minute 3. We obsess over hover states, load sequences, and edge cases.</p>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="section-label">02 — Visual System</div>
+  <h2>A color language built for depth, not noise.</h2>
+  <div class="color-strip reveal">
+    <div class="color-swatch swatch-1">
+      <span class="name">Void</span>
+      <span class="hex">#030308</span>
+    </div>
+    <div class="color-swatch swatch-2">
+      <span class="name">Surface</span>
+      <span class="hex">#0a0a14</span>
+    </div>
+    <div class="color-swatch swatch-3">
+      <span class="name">Cyan Pulse</span>
+      <span class="hex">#6ee7ff</span>
+    </div>
+    <div class="color-swatch swatch-4">
+      <span class="name">Purple Haze</span>
+      <span class="hex">#a78bfa</span>
+    </div>
+    <div class="color-swatch swatch-5">
+      <span class="name">Magenta Glow</span>
+      <span class="hex">#f472b6</span>
+    </div>
+  </div>
+
+  <div class="type-showcase reveal" style="margin-top: 4rem;">
+    <div class="type-row">
+      <div class="type-specimen font-display">Aa — Display Bold</div>
+      <div class="type-meta">Space Grotesk / 700</div>
+    </div>
+    <div class="type-row">
+      <div class="type-specimen font-heading">Heading Semibold</div>
+      <div class="type-meta">Space Grotesk / 600</div>
+    </div>
+    <div class="type-row">
+      <div class="type-specimen font-body">Body text flows with generous line-height and a cool grey tone, making long reads effortless and elegant across all screen sizes.</div>
+      <div class="type-meta">Space Grotesk / 400</div>
+    </div>
+    <div class="type-row">
+      <div class="type-specimen font-mono">font-mono: code, labels, data</div>
+      <div class="type-meta">JetBrains Mono / 400</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 8rem;">The mark — in every form it takes.</h2>
+  <div class="logo-grid">
+    <div class="logo-card reveal">
+      <svg class="helix-mark" viewBox="0 0 100 100">
+        <path d="M30 20 Q50 5 70 20 Q50 35 30 20 M30 80 Q50 95 70 80 Q50 65 30 80"/>
+        <path d="M30 20 L30 80 M70 20 L70 80"/>
+        <circle cx="30" cy="20" r="3"/>
+        <circle cx="70" cy="20" r="3"/>
+        <circle cx="30" cy="80" r="3"/>
+        <circle cx="70" cy="80" r="3"/>
+        <circle cx="50" cy="50" r="3"/>
+      </svg>
+      <div class="label">Minimal Mark</div>
+    </div>
+    <div class="logo-card reveal" style="background: var(--primary);">
+      <svg class="helix-mark" viewBox="0 0 100 100" style="filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));">
+        <path d="M30 20 Q50 5 70 20 Q50 35 30 20 M30 80 Q50 95 70 80 Q50 65 30 80" stroke="#030308"/>
+        <path d="M30 20 L30 80 M70 20 L70 80" stroke="#030308"/>
+        <circle cx="30" cy="20" r="3" fill="#030308"/>
+        <circle cx="70" cy="20" r="3" fill="#030308"/>
+        <circle cx="30" cy="80" r="3" fill="#030308"/>
+        <circle cx="70" cy="80" r="3" fill="#030308"/>
+        <circle cx="50" cy="50" r="3" fill="#030308"/>
+      </svg>
+      <div class="label" style="color: var(--bg);">Reversed Mark</div>
+    </div>
+    <div class="logo-card reveal">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em;">
+        double<span style="color: var(--primary);">helix</span>
+      </div>
+      <div class="label">Wordmark</div>
+    </div>
+    <div class="logo-card reveal">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--primary); letter-spacing: 0.05em;">
+        &lt;DHM/&gt;
+      </div>
+      <div class="label">Monogram</div>
+    </div>
+  </div>
+</section>
+
+<section id="applications">
+  <div class="section-label">03 — Applications</div>
+  <h2>From browser to business card — the system holds.</h2>
+  <div class="mockup-grid">
+    <div class="mockup-card reveal">
+      <div class="mockup-visual">
+        <div class="glow-bg" style="background: var(--primary);"></div>
+        <div style="width: 160px; height: 100px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; z-index: 1;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--primary);">&lt;DHM/&gt;</span>
+        </div>
+      </div>
+      <div class="mockup-content">
+        <h4>Web Interface</h4>
+        <p>Dark-mode first. Cyan accent on void. Every element glows with intent.</p>
+      </div>
+    </div>
+    <div class="mockup-card reveal">
+      <div class="mockup-visual">
+        <div class="glow-bg" style="background: var(--secondary);"></div>
+        <div style="width: 140px; height: 90px; background: linear-gradient(135deg, var(--surface), var(--surface-light)); border: 1px solid var(--border); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 1;">
+          <div style="width: 80px; height: 2px; background: var(--primary);"></div>
+          <div style="width: 60px; height: 2px; background: var(--muted);"></div>
+          <div style="width: 40px; height: 2px; background: var(--secondary);"></div>
+        </div>
+      </div>
+      <div class="mockup-content">
+        <h4>Business Card</h4>
+        <p>Minimal front. Data-rich back. The card is a conversation starter.</p>
+      </div>
+    </div>
+    <div class="mockup-card reveal">
+      <div class="mockup-visual">
+        <div class="glow-bg" style="background: var(--accent);"></div>
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--bg); border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; z-index: 1; animation: pulse 3s infinite;">
+          <svg width="40" height="40" viewBox="0 0 100 100">
+            <path d="M30 35 Q50 20 70 35 M30 65 Q50 80 70 65" stroke="var(--primary)" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="mockup-content">
+        <h4>Social Avatar</h4>
+        <p>Instantly recognizable at 128px. The helix reads even as an icon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Ready to bond?</h2>
+  <a href="mailto:hello@doublehelix.media" class="cta-btn">Start a Project</a>
+  <div class="footer-meta">Double Helix Media — 2025 — Built with molecular precision</div>
+</footer>
+
+<script>
+  // ─── THREE.JS DOUBLE HELIX ───
+  const canvas = document.getElementById('helixCanvas');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x030308, 0.035);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0, 14);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  // Two spiral curves
+  const helixGroup = new THREE.Group();
+  const strandCount = 2;
+  const pointsPerStrand = 120;
+  const height = 20;
+  const radius = 3;
+  const turns = 3;
+
+  const strandMat = new THREE.MeshPhysicalMaterial({
+    color: 0x6ee7ff,
+    metalness: 0.1,
+    roughness: 0.2,
+    transmission: 0.4,
+    transparent: true,
+    opacity: 0.85,
+    emissive: 0x6ee7ff,
+    emissiveIntensity: 0.4,
+  });
+
+  const connectorMat = new THREE.MeshBasicMaterial({
+    color: 0xa78bfa,
+    transparent: true,
+    opacity: 0.6,
+  });
+
+  const sphereGeo = new THREE.SphereGeometry(0.12, 16, 16);
+  const cylinderGeo = new THREE.CylinderGeometry(0.04, 0.04, 1, 8);
+
+  for (let s = 0; s < strandCount; s++) {
+    const offset = s * Math.PI;
+    const points = [];
+    for (let i = 0; i < pointsPerStrand; i++) {
+      const t = i / pointsPerStrand;
+      const angle = t * turns * Math.PI * 2 + offset;
+      const y = (t - 0.5) * height;
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      points.push(new THREE.Vector3(x, y, z));
+
+      const sphere = new THREE.Mesh(sphereGeo, strandMat);
+      sphere.position.set(x, y, z);
+      helixGroup.add(sphere);
+    }
+
+    // Connect spheres along strand
+    for (let i = 0; i < points.length - 1; i++) {
+      const p1 = points[i], p2 = points[i+1];
+      const dist = p1.distanceTo(p2);
+      const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+      const cylinder = new THREE.Mesh(cylinderGeo, strandMat);
+      cylinder.position.copy(mid);
+      cylinder.lookAt(p2);
+      cylinder.scale.set(1, dist, 1);
+      helixGroup.add(cylinder);
+    }
+  }
+
+  // Cross-strand connectors (the "rungs" of the helix)
+  for (let i = 0; i < pointsPerStrand; i++) {
+    const t = i / pointsPerStrand;
+    const angle1 = t * turns * Math.PI * 2;
+    const angle2 = angle1 + Math.PI;
+    const y = (t - 0.5) * height;
+    const p1 = new THREE.Vector3(Math.cos(angle1) * radius, y, Math.sin(angle1) * radius);
+    const p2 = new THREE.Vector3(Math.cos(angle2) * radius, y, Math.sin(angle2) * radius);
+    const dist = p1.distanceTo(p2);
+    const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+    const rung = new THREE.Mesh(cylinderGeo, connectorMat);
+    rung.position.copy(mid);
+    rung.lookAt(p2);
+    rung.scale.set(1, dist, 1);
+    helixGroup.add(rung);
+  }
+
+  // Add a glowing ring around the helix
+  const ringGeo = new THREE.TorusGeometry(5.5, 0.02, 16, 100);
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x6ee7ff, transparent: true, opacity: 0.3 });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2;
+  helixGroup.add(ring);
+
+  scene.add(helixGroup);
+
+  // Particle field
+  const particlesGeo = new THREE.BufferGeometry();
+  const particleCount = 800;
+  const posArray = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount * 3; i++) {
+    posArray[i] = (Math.random() - 0.5) * 40;
+  }
+  particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+  const particlesMat = new THREE.PointsMaterial({
+    size: 0.05,
+    color: 0x6ee7ff,
+    transparent: true,
+    opacity: 0.4,
+  });
+  const particles = new THREE.Points(particlesGeo, particlesMat);
+  scene.add(particles);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+  const dirLight = new THREE.DirectionalLight(0x6ee7ff, 1);
+  dirLight.position.set(5, 10, 7);
+  scene.add(dirLight);
+  const purpleLight = new THREE.PointLight(0xa78bfa, 2, 20);
+  purpleLight.position.set(-5, -5, 5);
+  scene.add(purpleLight);
+  const pinkLight = new THREE.PointLight(0xf472b6, 1.5, 20);
+  pinkLight.position.set(5, -5, -5);
+  scene.add(pinkLight);
+
+  // Animation loop
+  let time = 0;
+  let scrollY = 0;
+  let targetScrollY = 0;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.005;
+
+    helixGroup.rotation.y += 0.003;
+    helixGroup.rotation.x = Math.sin(time) * 0.1;
+    helixGroup.position.y = Math.sin(time * 0.5) * 0.5;
+
+    ring.rotation.z -= 0.002;
+    ring.scale.setScalar(1 + Math.sin(time * 2) * 0.05);
+
+    particles.rotation.y += 0.0005;
+
+    // Scroll-driven camera
+    targetScrollY = window.scrollY;
+    scrollY += (targetScrollY - scrollY) * 0.05;
+    camera.position.y = -scrollY * 0.008;
+    camera.position.z = 14 - scrollY * 0.003;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

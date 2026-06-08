@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>AURORA — Generative Studio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#0a0a0a;color:#e0d8d0;overflow-x:hidden;font-family:'Inter',sans-serif;font-weight:300}
+  ::-webkit-scrollbar{width:2px}
+  ::-webkit-scrollbar-track{background:#0a0a0a}
+  ::-webkit-scrollbar-thumb{background:#2a2520;border-radius:2px}
+
+  #three-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+
+  /* ─── Glass overlay panels ─── */
+  .content{z-index:1;position:relative}
+
+  nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:28px 48px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;opacity:0;animation:fade .8s .3s forwards}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  nav .logo{font-family:'Instrument Serif',serif;font-size:24px;font-style:italic;color:#fff}
+  nav .links{display:flex;gap:32px}
+  nav .links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:400;transition:color .4s}
+  nav .links a:hover{color:#fff}
+
+  /* ─── Hero ─── */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 48px}
+  .hero h1{font-family:'Instrument Serif',serif;font-size:clamp(56px,12vw,160px);font-weight:400;line-height:.88;letter-spacing:-4px;color:#fff;opacity:0;animation:fadeUp 1s .5s forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  .hero h1 .lt{font-style:italic;font-weight:400}
+  .hero h1 .lt em{font-style:normal;border-bottom:2px solid rgba(255,255,255,.15)}
+  .hero p{font-size:clamp(14px,1.2vw,17px);color:rgba(255,255,255,.3);max-width:480px;margin-top:32px;line-height:1.8;font-weight:200;opacity:0;animation:fadeUp 1s .7s forwards}
+  .hero .scroll{position:absolute;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;animation:fadeUp 1s 1.1s forwards}
+  .hero .scroll span{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.15)}
+  .hero .scroll .line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.2),transparent)}
+
+  /* ─── Section Shell ─── */
+  .sec{min-height:100vh;padding:160px 48px;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .sec .eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px}
+  .sec h2{font-family:'Instrument Serif',serif;font-size:clamp(32px,5vw,72px);font-weight:400;line-height:1.05;letter-spacing:-1.5px;color:#fff;margin-bottom:32px}
+  .sec h2 .lt{font-style:italic}
+  .sec p{font-size:15px;color:rgba(255,255,255,.35);line-height:1.8;max-width:520px;font-weight:200}
+
+  /* ─── Gallery Grid ─── */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .gal-item{aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;background:#12100e;opacity:0;transform:translateY(30px);transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s;cursor:pointer}
+  .gal-item.show{opacity:1;transform:translateY(0)}
+  .gal-item:first-child{grid-column:1/2}
+  .gal-item:nth-child(2){grid-column:2/4;aspect-ratio:16/9}
+  .gal-item:nth-child(5){grid-column:1/3;aspect-ratio:16/9}
+  .gal-item canvas{width:100%;height:100%;display:block}
+  .gal-item .lbl{position:absolute;bottom:16px;left:16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .gal-item:hover .lbl{color:#fff}
+
+  /* ─── Quote / Pull ─── */
+  .pull-quote{padding:120px 48px;text-align:center;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+  .pull-quote blockquote{font-family:'Instrument Serif',serif;font-size:clamp(24px,3.5vw,56px);font-style:italic;color:rgba(255,255,255,.15);max-width:700px;margin:0 auto;line-height:1.3}
+
+  /* ─── Philosophy ─── */
+  .phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+  .phil-item{opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+  .phil-item.show{opacity:1;transform:translateY(0)}
+  .phil-item .num{font-family:'Instrument Serif',serif;font-size:48px;color:rgba(255,255,255,.06);margin-bottom:8px}
+  .phil-item h3{font-size:16px;font-weight:400;color:#fff;margin-bottom:8px;letter-spacing:1px;text-transform:uppercase}
+  .phil-item p{font-size:13px;color:rgba(255,255,255,.3);line-height:1.7;max-width:none}
+
+  /* ─── Process ─── */
+  .process-list{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+  .p-step{opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+  .p-step.show{opacity:1;transform:translateY(0)}
+  .p-step .tag{display:inline-block;padding:4px 16px;border:1px solid rgba(255,255,255,.08);border-radius:100px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px}
+  .p-step h3{font-size:18px;font-weight:400;color:#fff;margin-bottom:8px}
+  .p-step p{font-size:13px;color:rgba(255,255,255,.3);line-height:1.7;max-width:none}
+
+  /* ─── Marquee ─── */
+  .brand-marquee{padding:48px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+  .bm{display:flex;animation:bmSlide 35s linear infinite;gap:48px}
+  .bm span{font-size:13px;white-space:nowrap;color:rgba(255,255,255,.06);letter-spacing:4px;text-transform:uppercase;font-weight:200}
+  .bm span b{color:rgba(255,255,255,.12);font-weight:400}
+  @keyframes bmSlide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ─── CTA ─── */
+  .cta-sec{padding:200px 48px;text-align:center;position:relative}
+  .cta-sec h2{font-family:'Instrument Serif',serif;font-size:clamp(40px,8vw,120px);font-weight:400;color:#fff;line-height:1;letter-spacing:-2px}
+  .cta-sec h2 .lt{font-style:italic;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .cta-sec .btn{display:inline-block;margin-top:40px;padding:16px 48px;border:1px solid rgba(255,255,255,.15);border-radius:100px;color:#fff;text-decoration:none;font-size:13px;font-weight:400;letter-spacing:2px;text-transform:uppercase;transition:all .5s;backdrop-filter:blur(12px);background:rgba(255,255,255,.03)}
+  .cta-sec .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);transform:translateY(-3px)}
+
+  footer{padding:40px 48px 24px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:end}
+  footer .fl .big{font-family:'Instrument Serif',serif;font-size:18px;font-style:italic;color:#fff}
+  footer .fl p{font-size:11px;color:rgba(255,255,255,.15);margin-top:4px}
+  footer .fr{display:flex;gap:24px}
+  footer .fr a{color:rgba(255,255,255,.2);text-decoration:none;font-size:11px;transition:color .3s;letter-spacing:1px}
+  footer .fr a:hover{color:#fff}
+
+  @media(max-width:1024px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-item:nth-child(2){grid-column:1/-1;aspect-ratio:4/3}
+    .gal-item:nth-child(5){grid-column:1/-1;aspect-ratio:4/3}
+    .phil-grid,.process-list{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:768px){
+    nav{padding:20px 24px}
+    nav .links{display:none}
+    .hero{padding:80px 24px}
+    .hero h1{font-size:clamp(36px,15vw,56px);letter-spacing:-2px}
+    .sec{padding:100px 24px;min-height:auto}
+    .gallery-grid{grid-template-columns:1fr}
+    .gal-item:first-child{grid-column:auto}
+    .gal-item:nth-child(2){grid-column:auto;aspect-ratio:3/4}
+    .gal-item:nth-child(5){grid-column:auto;aspect-ratio:3/4}
+    .phil-grid,.process-list{grid-template-columns:1fr}
+    .cta-sec{padding:120px 24px}
+    footer{flex-direction:column;gap:16px;padding:24px}
+    footer .fr{flex-wrap:wrap;gap:12px}
+  }
+</style>
+</head>
+<body>
+<div id="three-canvas"></div>
+<div class="content">
+  <nav>
+    <div class="logo">Aurora</div>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#philosophy">About</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1><span class="lt"><em>Generative</em></span> art<br>for the <span class="lt"><em>digital</em></span> age</h1>
+    <p>We craft generative brand identities, immersive installations, and data-driven visual systems that breathe, evolve, and respond to their environment.</p>
+    <div class="scroll"><span>Scroll</span><div class="line"></div></div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="sec" id="work">
+    <div class="eyebrow">01 · Selected Works</div>
+    <h2>Living <span class="lt">canvases</span></h2>
+    <p>Each piece is a unique generative system — no two iterations are ever the same.</p>
+    <div class="gallery-grid">
+      <div class="gal-item"><canvas></canvas><div class="lbl">Chromatic Drift</div></div>
+      <div class="gal-item"><canvas></canvas><div class="lbl">Liquid Topography</div></div>
+      <div class="gal-item"><canvas></canvas><div class="lbl">Neural Bloom</div></div>
+      <div class="gal-item"><canvas></canvas><div class="lbl">Pulse Field</div></div>
+      <div class="gal-item"><canvas></canvas><div class="lbl">Fractal Horizons</div></div>
+      <div class="gal-item"><canvas></canvas><div class="lbl">Tidal Vectors</div></div>
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <div class="pull-quote">
+    <blockquote>"Every system is an organism. Our work is to give it a soul."</blockquote>
+  </div>
+
+  <!-- Philosophy -->
+  <section class="sec" id="philosophy">
+    <div class="eyebrow">02 · Philosophy</div>
+    <h2>Form meets<br><span class="lt">entropy</span></h2>
+    <p>We believe the most compelling visuals emerge from rules, not from hands. Our systems are designed, then set free.</p>
+    <div class="phil-grid">
+      <div class="phil-item"><div class="num">01</div><h3>Emergence</h3><p>Complex beauty arises from simple rules. We design the grammar, the system writes the poetry.</p></div>
+      <div class="phil-item"><div class="num">02</div><h3>Responsiveness</h3><p>Every piece reacts to its inputs — data, time, environment. No two views are the same.</p></div>
+      <div class="phil-item"><div class="num">03</div><h3>Decay</h3><p>Like natural systems, generative art embraces impermanence. Entropy is part of the aesthetic.</p></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="sec" id="process">
+    <div class="eyebrow">03 · Process</div>
+    <h2>From code<br>to <span class="lt">canvas</span></h2>
+    <div class="process-list">
+      <div class="p-step"><div class="tag">Phase 01</div><h3>System Design</h3><p>We architect the generative rules — algorithms, constraints, and variables that define the visual language.</p></div>
+      <div class="p-step"><div class="tag">Phase 02</div><h3>Iteration</h3><p>Thousands of runs. We curate the outputs, tune the parameters, and let the system surprise us.</p></div>
+      <div class="p-step"><div class="tag">Phase 03</div><h3>Deployment</h3><p>Live rendering, real-time interaction, and continuous evolution. The piece lives beyond the studio.</p></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="brand-marquee">
+    <div class="bm">
+      <span>✦ <b>CHROMATIC DRIFT</b> ✦ <b>LIQUID TOPOGRAPHY</b> ✦ <b>NEURAL BLOOM</b> ✦ <b>PULSE FIELD</b> ✦ <b>FRACTAL HORIZONS</b> ✦ <b>TIDAL VECTORS</b></span>
+      <span>✦ <b>CHROMATIC DRIFT</b> ✦ <b>LIQUID TOPOGRAPHY</b> ✦ <b>NEURAL BLOOM</b> ✦ <b>PULSE FIELD</b> ✦ <b>FRACTAL HORIZONS</b> ✦ <b>TIDAL VECTORS</b></span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-sec" id="contact">
+    <h2>Let's create<br>something <span class="lt">alive</span></h2>
+    <a href="mailto:studio@aurora.art" class="btn">Start a project →</a>
+  </section>
+
+  <footer>
+    <div class="fl"><div class="big">Aurora</div><p>© 2025 Aurora Generative Studio</p></div>
+    <div class="fr"><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Are.na</a><a href="#">GitHub</a></div>
+  </footer>
+</div>
+
+<script>
+// ─── THREE.JS — LIQUID SHADER BACKGROUND ───
+const container = document.getElementById('three-canvas');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// ─── Organic Blob (Icosahedron with vertex displacement) ───
+const blobGroup = new THREE.Group();
+
+const blobGeo = new THREE.IcosahedronGeometry(1.8, 4);
+const posArr = blobGeo.attributes.position.array.slice();
+const origPos = posArr.slice();
+
+const blobMat = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color('#c4a882'),
+  emissive: new THREE.Color('#604020'),
+  emissiveIntensity: 0.15,
+  metalness: 0.1,
+  roughness: 0.3,
+  transparent: true,
+  opacity: 0.4,
+  wireframe: false,
+  flatShading: false,
+  side: THREE.DoubleSide,
+});
+
+const blob = new THREE.Mesh(blobGeo, blobMat);
+blobGroup.add(blob);
+
+// Wireframe overlay
+const wireBlobMat = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color('#e0d0b0'),
+  wireframe: true,
+  transparent: true,
+  opacity: 0.04,
+});
+const wireBlob = new THREE.Mesh(blobGeo.clone(), wireBlobMat);
+wireBlob.scale.set(1.05, 1.05, 1.05);
+blobGroup.add(wireBlob);
+
+blobGroup.position.set(0, 0, -5);
+scene.add(blobGroup);
+
+// ─── Orbiting particles ───
+const orbCount = 400;
+const orbPos = new Float32Array(orbCount * 3);
+const orbSizes = new Float32Array(orbCount);
+const orbPhases = new Float32Array(orbCount);
+for (let i = 0; i < orbCount; i++) {
+  const r = 2.5 + Math.random() * 1.5;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  orbPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  orbPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  orbPos[i*3+2] = r * Math.cos(phi);
+  orbSizes[i] = Math.random() * 0.04 + 0.01;
+  orbPhases[i] = Math.random() * Math.PI * 2;
+}
+const orbGeo = new THREE.BufferGeometry();
+orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPos, 3));
+const orbMat = new THREE.PointsMaterial({
+  color: 0xe0d0b0,
+  size: 0.025,
+  transparent: true,
+  opacity: 0.3,
+  blending: THREE.AdditiveBlending,
+  sizeAttenuation: true,
+});
+const orbPoints = new THREE.Points(orbGeo, orbMat);
+scene.add(orbPoints);
+
+// ─── Distant ambient particles ───
+const ambCount = 800;
+const ambPositions = new Float32Array(ambCount * 3);
+for (let i = 0; i < ambCount; i++) {
+  const r = 8 + Math.random() * 20;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  ambPositions[i*3] = r * Math.sin(phi) * Math.cos(theta);
+  ambPositions[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+  ambPositions[i*3+2] = r * Math.cos(phi);
+}
+const ambGeo2 = new THREE.BufferGeometry();
+ambGeo2.setAttribute('position', new THREE.BufferAttribute(ambPositions, 3));
+const ambMat2 = new THREE.PointsMaterial({
+  color: 0x605040,
+  size: 0.04,
+  transparent: true,
+  opacity: 0.08,
+  sizeAttenuation: true,
+});
+const ambPoints2 = new THREE.Points(ambGeo2, ambMat2);
+scene.add(ambPoints2);
+
+// ─── Mouse ───
+let mX=0,mY=0,tX=0,tY=0,sY=0;
+document.addEventListener('mousemove', e => {
+  tX = (e.clientX / window.innerWidth - 0.5) * 2;
+  tY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+window.addEventListener('scroll', () => { sY = window.pageYOffset; });
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ─── Animate ───
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  mX += (tX - mX) * 0.03;
+  mY += (tY - mY) * 0.03;
+
+  // Organic blob vertex displacement
+  const pos = blob.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const ix = i * 3;
+    const ox = origPos[ix], oy = origPos[ix+1], oz = origPos[ix+2];
+    const noise1 = Math.sin(ox * 2 + t * 0.6) * Math.cos(oy * 2 + t * 0.5) * Math.sin(oz * 2 + t * 0.4);
+    const noise2 = Math.sin(oy * 3 + t * 0.4) * Math.cos(oz * 3 + t * 0.6) * Math.sin(ox * 3 + t * 0.5);
+    const amp = 0.25;
+    pos.array[ix] = ox + noise1 * amp;
+    pos.array[ix+1] = oy + noise2 * amp;
+    pos.array[ix+2] = oz + (noise1 + noise2) * 0.5 * amp;
+  }
+  pos.needsUpdate = true;
+  blob.geometry.computeVertexNormals();
+
+  // Float + rotate
+  blobGroup.rotation.x = t * 0.08 + mY * 0.2;
+  blobGroup.rotation.y = t * 0.12 + mX * 0.2;
+  blobGroup.position.y = Math.sin(t * 0.3) * 0.4 + sY * 0.0006;
+
+  // Wireframe follows
+  wireBlob.rotation.copy(blobGroup.rotation);
+  wireBlob.position.copy(blobGroup.position);
+
+  // Orbiting particles
+  orbPoints.rotation.y = t * 0.02 + mX * 0.05;
+  orbPoints.rotation.x = Math.sin(t * 0.01) * 0.05 + mY * 0.03;
+  
+  // Ambient particles
+  ambPoints2.rotation.y = t * 0.005;
+
+  // Camera
+  camera.position.x = mX * 0.5;
+  camera.position.y = -mY * 0.3 + sY * 0.0003;
+  camera.lookAt(0, 0, -3);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// ─── GALLERY CANVAS GENERATIVE ART ───
+const palettes = [
+  ['#c4a882','#604020','#e0d0b0','#302010','#908070'],
+  ['#ff6b6b','#c0392b','#f39c12','#2c3e50','#ecf0f1'],
+  ['#6c5ce7','#a29bfe','#fd79a8','#00cec9','#2d3436'],
+  ['#00b894','#00cec9','#0984e3','#6c5ce7','#dfe6e9'],
+  ['#e17055','#d63031','#fdcb6e','#00b894','#2d3436'],
+  ['#74b9ff','#0984e3','#a29bfe','#fd79a8','#dfe6e9'],
+];
+
+document.querySelectorAll('.gal-item canvas').forEach((canvas, idx) => {
+  const c = canvas;
+  const ctx = c.getContext('2d');
+  c.width = 600;
+  c.height = 800;
+  const pal = palettes[idx % palettes.length];
+  const dots = [];
+
+  for (let i = 0; i < 80; i++) {
+    dots.push({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height,
+      r: Math.random() * 4 + 1,
+      dx: (Math.random() - 0.5) * 0.6,
+      dy: (Math.random() - 0.5) * 0.6,
+      col: pal[Math.floor(Math.random() * pal.length)],
+      phase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  function drawArt() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    // background
+    const g = ctx.createRadialGradient(c.width/2, c.height/2, 0, c.width/2, c.height/2, c.width/1.5);
+    g.addColorStop(0, pal[3] || '#1a1a1a');
+    g.addColorStop(1, pal[4] || '#0a0a0a');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Draw flowing curves
+    ctx.strokeStyle = pal[0];
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.08;
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, Math.random() * c.height);
+      for (let x = 0; x < c.width; x += 20) {
+        ctx.lineTo(x, Math.random() * c.height);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Draw dots
+    dots.forEach(d => {
+      d.x += d.dx;
+      d.y += d.dy + Math.sin(Date.now() * 0.001 + d.phase) * 0.1;
+      if (d.x < 0 || d.x > c.width) d.dx *= -1;
+      if (d.y < 0 || d.y > c.height) d.dy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.col;
+      ctx.globalAlpha = 0.2 + Math.sin(Date.now() * 0.002 + d.phase) * 0.1;
+      ctx.fill();
+
+      // Glow
+      const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
+      glow.addColorStop(0, d.col);
+      glow.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * 4, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.globalAlpha = 0.1;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    requestAnimationFrame(drawArt);
+  }
+  drawArt();
+});
+
+// ─── SCROLL REVEAL ───
+const observeEls = (s, c) => {
+  document.querySelectorAll(s).forEach(e => new IntersectionObserver(es => {
+    es.forEach(ev => {
+      if (ev.isIntersecting) { ev.target.classList.add(c); }
+    });
+  }, { threshold: 0.15 }).observe(e));
+};
+observeEls('.gal-item', 'show');
+observeEls('.phil-item', 'show');
+observeEls('.p-step', 'show');
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ─── PARALLAX ───
+const hero = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+  const s = window.pageYOffset;
+  const h1 = hero.querySelector('h1');
+  if (h1 && s < window.innerHeight) {
+    h1.style.transform = `translateY(${s * 0.08}px)`;
+    h1.style.opacity = 1 - (s / window.innerHeight) * 0.35;
+  }
+});
+
+console.log('AURORA — Generative Art Studio. Organic 3D blob with vertex displacement.');
+</script>
+</body>
+</html>
