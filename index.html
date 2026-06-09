@@ -682,30 +682,33 @@ counters.forEach(c => counterObs.observe(c));
     showToast('⏱ ' + m + ':' + (s<10?'0':'') + s);
   });
   // ── SCROLL-BASED VIDEO FADE ──
-  const hero = document.getElementById('hero');
-  let fadeRaf = null;
-  const onScroll = () => {
-    if (fadeRaf) return;
-    fadeRaf = requestAnimationFrame(() => {
-      const scrollY = window.scrollY;
-      const hh = hero.offsetHeight;
-      // Begin fade at 20% of hero height, fully gone by 80%
-      const startFade = hh * 0.18;
-      const endFade   = hh * 0.78;
-      const progress  = Math.min(Math.max((scrollY - startFade) / (endFade - startFade), 0), 1);
-      const opacity   = 1 - progress;
-      video.style.opacity = opacity;
-      // Add class to hero for CSS targeting
-      if (progress >= 1)  hero.classList.add('video-hidden');
-      else                hero.classList.remove('video-hidden');
-      if (progress > 0)   hero.classList.add('video-fading');
-      else                hero.classList.remove('video-fading');
-      fadeRaf = null;
-    });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  // Initial state
-  hero.classList.remove('video-fading','video-hidden');
+  // Disable on mobile since video is hidden
+  if (!isMobile) {
+    const hero = document.getElementById('hero');
+    let fadeRaf = null;
+    const onScroll = () => {
+      if (fadeRaf) return;
+      fadeRaf = requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        const hh = hero.offsetHeight;
+        // Begin fade at 20% of hero height, fully gone by 80%
+        const startFade = hh * 0.18;
+        const endFade   = hh * 0.78;
+        const progress  = Math.min(Math.max((scrollY - startFade) / (endFade - startFade), 0), 1);
+        const opacity   = 1 - progress;
+        video.style.opacity = opacity;
+        // Add class to hero for CSS targeting
+        if (progress >= 1)  hero.classList.add('video-hidden');
+        else                hero.classList.remove('video-hidden');
+        if (progress > 0)   hero.classList.add('video-fading');
+        else                hero.classList.remove('video-fading');
+        fadeRaf = null;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Initial state
+    hero.classList.remove('video-fading','video-hidden');
+  }
 })();
 
 // ── TOAST HELPER ──
@@ -790,18 +793,22 @@ if (document.getElementById('hero-video')) {
 }
 
 // ── PARALLAX ORBS (rAF-smoothed via GSAP quickTo) ──
-const orbTickers = ['orb1','orb2','orb3'].map(id => gsap.quickTo(`.${id}`,'y',{duration:.6,ease:'power3.out'}));
-let orbRaf;
-window.addEventListener('scroll', () => {
-  if (orbRaf) return;
-  const s = window.scrollY;
-  orbRaf = requestAnimationFrame(() => {
-    orbTickers[0](s * 0.3);
-    orbTickers[1](s * 0.2);
-    orbTickers[2](s * 0.15);
-    orbRaf = null;
-  });
-},{passive:true});
+// Disable on mobile for smooth scrolling
+const isMobile = window.innerWidth < 768;
+if (!isMobile) {
+  const orbTickers = ['orb1','orb2','orb3'].map(id => gsap.quickTo(`.${id}`,'y',{duration:.6,ease:'power3.out'}));
+  let orbRaf;
+  window.addEventListener('scroll', () => {
+    if (orbRaf) return;
+    const s = window.scrollY;
+    orbRaf = requestAnimationFrame(() => {
+      orbTickers[0](s * 0.3);
+      orbTickers[1](s * 0.2);
+      orbTickers[2](s * 0.15);
+      orbRaf = null;
+    });
+  },{passive:true});
+}
 
 // ── WORK CARD TILT ──
 document.querySelectorAll('.work-card').forEach(card => {

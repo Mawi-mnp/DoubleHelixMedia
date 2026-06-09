@@ -320,7 +320,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-he
     min-height: 80vh;
   }
   
-  /* Reduce animations on mobile */
+  /* Disable heavy scroll effects on mobile for smooth scrolling */
   .hero-orb { display: none; }
   .noise { opacity: 0.015; }
   .grid-bg { opacity: 0.3; }
@@ -338,10 +338,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-he
   /* Optimize cards */
   .pillar-card, .work-card, .showcase-card { padding: 20px; }
   
-  /* Faster animations */
-  * { animation-duration: 0.3s !important; transition-duration: 0.2s !important; }
-  
-  /* Reduce blur effects */
+  /* Reduce blur effects for performance */
   .glass, .nav-inner { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
 }
 
