@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7fb">
 <title>Double Helix Media — Digital Craft at Molecular Precision</title>
 <meta name="description" content="Double Helix Media — Award-winning UK web design agency. Bespoke websites, brand identities & digital experiences that bond brands to audiences.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -731,18 +732,28 @@ function showToast(msg){
   const btn = document.getElementById('themeToggle');
   if (!btn) return;
   const root = document.documentElement;
+  // Default to light mode, only override if user explicitly chose dark
   const saved = localStorage.getItem('dhm-theme');
-  if (saved) root.setAttribute('data-theme', saved);
+  if (saved === 'dark') {
+    root.removeAttribute('data-theme');
+    btn.textContent = '◐';
+  } else {
+    root.setAttribute('data-theme', 'light');
+    btn.textContent = '☀';
+  }
+  
   btn.addEventListener('click', () => {
     const current = root.getAttribute('data-theme');
     const next = current === 'light' ? 'dark' : 'light';
-    if (next === 'dark') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', next);
+    if (next === 'dark') {
+      root.removeAttribute('data-theme');
+      btn.textContent = '◐';
+    } else {
+      root.setAttribute('data-theme', 'light');
+      btn.textContent = '☀';
+    }
     localStorage.setItem('dhm-theme', next);
-    btn.textContent = next === 'light' ? '☀' : '◐';
   });
-  // Initial icon
-  btn.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '◐';
 })();
 
 // ── GSAP HERO ENTRANCE ──
