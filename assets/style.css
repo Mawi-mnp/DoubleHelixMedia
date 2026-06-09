@@ -374,18 +374,38 @@ img, video { loading: lazy; }
 
 /* ── FORCE HERO CONTENT VISIBLE ON MOBILE ── */
 @media(max-width: 768px) {
-  .hero-badge, .hero-sub, .hero-btns, .scroll-ind {
+  .hero-badge, .hero-sub, .hero-btns, .scroll-ind, .scroll-indicator {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
     animation: none !important;
+    display: inline-flex !important;
+  }
+  .hero-btns {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
   }
   .hero-title .line {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
     animation: none !important;
+    display: block !important;
+  }
+  .hero-title {
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   .icon-inline {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: scale(1) rotate(0) !important;
+    display: inline-block !important;
+  }
+  .hero-content {
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 }
