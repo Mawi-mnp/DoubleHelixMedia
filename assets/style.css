@@ -371,3 +371,21 @@ img, video { loading: lazy; }
     touch-action: pan-y; 
   }
 }
+
+/* ── FORCE HERO CONTENT VISIBLE ON MOBILE ── */
+@media(max-width: 768px) {
+  .hero-badge, .hero-sub, .hero-btns, .scroll-ind {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-title .line {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .icon-inline {
+    opacity: 1 !important;
+    transform: scale(1) rotate(0) !important;
+  }
+}
